@@ -17,9 +17,6 @@
     <link rel="icon" type="image/svg+xml" href="imagenes/favicon.svg">
     <link rel="stylesheet" href="style.css">
 
-    <style>
-        
-    </style>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
@@ -37,7 +34,7 @@
         <button class="bram-modal-close" id="bramModalClose"
             type="button" aria-label="Cerrar">&times;</button>
         <!-- Cabecera gris: nombre de la empresa -->
-        <div class="bram-modal-header" data-reveal>
+        <div class="bram-modal-header">
         <p class="bram-modal-kicker"
                 data-i18n="landing.bram_banner_kicker">
                     CAMPFIRE STUDIOS PRESENTA
@@ -49,7 +46,7 @@
 
                 <video class="bram-modal-video"
                     autoplay muted loop playsinline preload="auto">
-                    <source src="imagenes\Bram's Fading Light.mp4"
+                    <source src="imagenes/Bram's Fading Light.mp4"
                             type="video/mp4">
                 </video>
 
@@ -66,7 +63,7 @@
                     <!-- Texto inferior del video -->
                     <p class="bram-modal-subtitle"
                     data-i18n="landing.bram_banner_subtitle">
-                        Juega gratis
+                        Prólogo de Camp Chaos
                     </p>
 
                 </div>
@@ -79,7 +76,7 @@
                 class="bram-modal-cta"
                 id="bramModalPlay"
                 data-i18n="landing.bram_banner_button">
-                    PROBAR EL PRÓLOGO
+                    JUGAR
                 </a>
 
                 <p class="bram-modal-description"
@@ -135,7 +132,7 @@
                 <h1 class="hero-title" data-i18n="landing.hero_title">Forjando juegos en la oscuridad.</h1>
                 <p class="hero-subtitle" data-i18n="landing.hero_subtitle">Desarrollo independiente centrado en la supervivencia, el caos y mecánicas sociales impredecibles.</p>
                 <div class="hero-banner-container">
-                    <img src="imagenes/Fondo-kv.jpeg" alt="Arte conceptual / Tráiler principal">
+                    <img id="heroKvImage" src="imagenes/WELCOME-ES.png" width="1024" height="577" alt="Arte conceptual / Tráiler principal">
                 </div>
                 <br>
                 <div class="hero-actions">
@@ -174,7 +171,7 @@
                 </div>
                 <div class="game-media" data-reveal>
                     
-                    <img src="imagenes/mapa.jpg" alt="Mapa Camp Chaos 1">
+                    <img src="imagenes/campistas.jpg" alt="Ilustración de los campistas de Camp Chaos">
                 </div>
             </div>
         </div>
@@ -404,30 +401,43 @@
         const modal = document.getElementById("bramModal");
         const closeButton = document.getElementById("bramModalClose");
         const playButton = document.getElementById("bramModalPlay");
-        const video = modal.querySelector("video");
 
         if (!modal || !closeButton || !playButton) return;
+
+        const video = modal.querySelector("video");
 
         // Mostrar el banner al entrar al sitio.
         requestAnimationFrame(() => {
             modal.classList.add("is-visible");
+            modal.setAttribute("aria-hidden", "false");
+
+            // Evitar que la página se desplace detrás del banner.
+            document.documentElement.classList.add("bram-modal-open");
         });
 
         // Intentar iniciar el video.
         // autoplay funciona de forma más fiable con muted.
-        video.play().catch(() => {
-            console.info("El navegador requiere iniciar el video manualmente.");
-        });
+        if (video) {
+            video.play().catch(() => {
+                console.info("El navegador requiere iniciar el video manualmente.");
+            });
+        }
 
         function closeModal() {
             modal.classList.remove("is-visible");
             modal.setAttribute("aria-hidden", "true");
+            document.documentElement.classList.remove("bram-modal-open");
 
             // Detener el video cuando se cierra.
-            video.pause();
+            if (video) video.pause();
         }
 
         closeButton.addEventListener("click", closeModal);
+
+        // Cerrar al hacer clic en el fondo oscuro, fuera de la tarjeta.
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) closeModal();
+        });
 
         // Cerrar y desplazarse a la sección del prólogo.
         playButton.addEventListener("click", (event) => {
