@@ -52,6 +52,27 @@ function updateBramConstructionImage(lang) {
     image.src = bramImages[lang] || bramImages.es;
 }
 
+// Imagen principal del inicio (KV), con el texto en cada idioma
+const heroKvImages = {
+    es: "imagenes/WELCOME-ES.png",
+    en: "imagenes/WELCOME-EN.png",
+    pt: "imagenes/WELCOME-PT.png",
+    hi: "imagenes/WELCOME-HI.png"
+};
+
+function updateHeroKvImage(lang) {
+    const image = document.getElementById("heroKvImage");
+
+    if (!image) return;
+
+    const src = heroKvImages[lang] || heroKvImages.es;
+
+    // Evitar recargar la imagen si ya es la correcta
+    if (image.getAttribute("src") !== src) {
+        image.src = src;
+    }
+}
+
 async function loadLanguage(lang) {
     try {
         const response = await fetch(`Language/${lang}.json`);
@@ -119,6 +140,7 @@ function setLanguage(lang) {
 
     loadLanguage(lang);
     updateBramConstructionImage(lang);
+    updateHeroKvImage(lang);
 }
 
 document.addEventListener("DOMContentLoaded", () => {

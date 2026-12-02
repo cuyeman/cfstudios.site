@@ -415,6 +415,11 @@
         visibility: visible;
     }
 
+    /* Bloquea el scroll de la página mientras el banner está abierto */
+    html.bram-modal-open {
+        overflow: hidden;
+    }
+
     /* Tarjeta principal */
     .bram-modal-card {
         position: relative;
@@ -861,7 +866,7 @@
     .bram-modal-kicker {
         margin: 0;
         color: var(--fire-amber);
-        font-size: clamp(1.05rem, 1.5vw, 0.95rem);
+        font-size: 1.05rem;
         font-weight: 800;
         letter-spacing: 0.2em;
         text-align: center;
