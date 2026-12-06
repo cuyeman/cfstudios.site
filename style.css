@@ -1251,7 +1251,7 @@ body {
         url("./imagenes/fondo.png");
     background-repeat: no-repeat;
     background-position: center top;
-    background-size: 100% 100%;
+    background-size: cover; /* llena toda la página sin deformarse: recorta los lados si hace falta */
     background-attachment: scroll;
 }
 
@@ -1424,4 +1424,32 @@ footer {
     }
 
     .consent-actions .btn { flex: 1; }
+}
+
+/* Guirnaldas de luces a ambos costados: bajan desde debajo del encabezado
+   hasta el final del sitio, repitiéndose de forma continua. */
+body {
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    top: var(--luces-top, 70px); /* alto del encabezado fijo */
+    bottom: 0;
+    /* Ocupa el margen libre junto al contenido (1200 px); en pantallas chicas se achica. */
+    width: clamp(22px, calc((100vw - 1152px) / 2 - 8px), 80px);
+    background: url("./imagenes/luz.png") repeat-y center top / 100% auto;
+    pointer-events: none;
+    z-index: 5; /* sobre las secciones, bajo el encabezado (1000) y los avisos */
+}
+
+body::before {
+    left: 0;
+    transform: scaleX(-1); /* ampolletas apuntando hacia el contenido */
+}
+
+body::after {
+    right: 0;
 }
