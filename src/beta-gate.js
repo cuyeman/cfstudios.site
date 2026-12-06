@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // true:  pide la clave del día y lo carga desde el Worker de Cloudflare (beta-worker/),
     //        que debe estar desplegado. OJO: mientras exista la carpeta prologo/ en el repo,
     //        cualquiera puede abrirla por URL directa aunque aquí se pida clave.
-    const REQUIRE_KEY = true;
+    const REQUIRE_KEY = false;
     const GAME_URL = REQUIRE_KEY ? '/beta/game/' : 'prologo/';
 
     // Sin clave, el texto "la clave cambia cada día..." no aplica.
@@ -47,6 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
         iframe.src = GAME_URL;
         iframe.title = 'Bram: La Luz que se Apaga';
         iframe.allow = 'fullscreen; autoplay; gamepad';
+        // El juego se maneja con teclado: recibe el foco apenas carga, sin tener que hacer clic dentro.
+        iframe.addEventListener('load', () => iframe.focus());
 
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.type = 'button';
@@ -57,7 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
         embed.append(fullscreenBtn, iframe);
         form.hidden = true;
         playBtn.hidden = true;
-        embed.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Si el reproductor casi llena la pantalla (móvil apaisado), se alinea bajo el encabezado
+        // (scroll-margin-top en CSS); si sobra espacio, se centra.
+        const fitsCentered = embed.offsetHeight < window.innerHeight - 160;
+        embed.scrollIntoView({ behavior: 'smooth', block: fitsCentered ? 'center' : 'start' });
 
         if (typeof gtag === 'function') gtag('event', 'beta_game_loaded');
     }
@@ -82,6 +87,9 @@ document.addEventListener('DOMContentLoaded', () => {
         playBtn.hidden = true;
         input.focus();
     });
+
+    // La portada del reproductor hace lo mismo que el botón "Jugar el Prólogo".
+    document.getElementById('prologueCover')?.addEventListener('click', () => playBtn.click());
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();

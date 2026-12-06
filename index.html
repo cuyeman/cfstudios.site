@@ -7,6 +7,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campfire Studios | Indie Game Development</title>
     <meta name="description" content="Sitio web oficial de Campfire Studios. Creadores de Camp Chaos y Bram: La Luz que se Apaga.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://cfstudios.games/">
+
+    <!-- OpenGraph: tarjeta al compartir en Discord, Facebook, WhatsApp, LinkedIn, etc.
+         Las URLs deben ser absolutas; los rastreadores no ejecutan JavaScript. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Campfire Studios">
+    <meta property="og:url" content="https://cfstudios.games/">
+    <meta property="og:title" content="Campfire Studios | Creadores de Camp Chaos">
+    <meta property="og:description" content="Estudio indie de videojuegos. Conoce Camp Chaos, nuestro survival horror cooperativo, y juega gratis su prólogo: Bram: La Luz que se Apaga.">
+    <meta property="og:image" content="https://cfstudios.games/imagenes/WELCOME-ES.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="576">
+    <meta property="og:image:alt" content="Bienvenidos a Camp Chaos, el juego de Campfire Studios">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="hi_IN">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@CampfireGamesSt">
+    <meta name="twitter:title" content="Campfire Studios | Creadores de Camp Chaos">
+    <meta name="twitter:description" content="Estudio indie de videojuegos. Conoce Camp Chaos, nuestro survival horror cooperativo, y juega gratis su prólogo: Bram: La Luz que se Apaga.">
+    <meta name="twitter:image" content="https://cfstudios.games/imagenes/WELCOME-ES.png">
+    <meta name="twitter:image:alt" content="Bienvenidos a Camp Chaos, el juego de Campfire Studios">
+
+    <!-- Color de la tarjeta en Discord y de la barra del navegador en móviles -->
+    <meta name="theme-color" content="#ff6b35">
 
     <!-- Fuentes de Google: Bricolage Grotesque ExtraBold (Títulos) e Inter (Cuerpo) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -195,11 +225,15 @@
             <div class="prologue-embed-wrap">
 
                 <div class="prologue-embed" id="prologueEmbed">
-                    <img
-                    id="bramConstructionImage"
-                    src="imagenes/en-construccionES.png"
-                    alt="Bram: La Luz que se Apaga - En Construcción"
-                    class="bram-construction-image">
+                    <!-- Portada: el juego (prologo/) recién se descarga al hacer clic -->
+                    <button type="button" class="embed-cover" id="prologueCover">
+                        <img
+                            src="prologo/assets/backgrounds/portada.webp"
+                            alt="Bram: La Luz que se Apaga"
+                            loading="lazy">
+                        <span class="play-icon" aria-hidden="true">▶</span>
+                        <span class="embed-cover-label" data-i18n="landing.prologue_cta_play">Jugar el Prólogo</span>
+                    </button>
 
                 </div>
 
@@ -226,7 +260,8 @@
                     acompañarás a Bram en sus últimas horas antes de que la luz se apague.
                 </p>
 
-                <!-- BETA PRIVADA: la clave cambia cada día y solo se publica en Discord -->
+                <!-- El juego es público (REQUIRE_KEY = false en src/beta-gate.js).
+                     El formulario de la clave solo se usa si se vuelve a activar la beta privada. -->
                 <div class="beta-gate" id="betaGate">
                     <button type="button" class="btn btn-primary" id="betaPlayBtn"
                         data-i18n="landing.prologue_cta_play">
@@ -267,20 +302,21 @@
             <h2 class="section-title"><span class="ti-plain" data-i18n="landing.devlog_heading">Blog de</span> <span data-i18n="landing.devlog_heading_accent">Desarrollo</span></h2>
             <div class="devlog-grid" data-reveal>
                 <article class="devlog-card" data-reveal>
-                    <span class="devlog-tag" data-i18n="landing.devlog_card1_tag">En Desarrollo</span>
-                    <h4 data-i18n="landing.devlog_card1_title">Camp Chaos toma forma</h4>
-                    <p data-i18n="landing.devlog_card1_text">Seguimos trabajando a fondo en el desarrollo de Camp Chaos: nuevas mecánicas, mapas y sistemas de juego para que cada partida en el campamento sea un caos inolvidable.</p>
+                    <span class="devlog-tag" data-i18n="landing.devlog_card1_tag">Ya disponible</span>
+                    <h4 data-i18n="landing.devlog_card1_title">Juega el Prólogo: Bram's Fading Light</h4>
+                    <p data-i18n="landing.devlog_card1_text">El prólogo oficial de Camp Chaos ya está disponible. Acompaña a Bram en sus últimas horas en el faro, gratis y directo desde tu navegador.</p>
+                    <a href="#bram-fading-light" class="devlog-link" data-i18n="landing.devlog_card1_link">Jugar ahora →</a>
                 </article>
                 <article class="devlog-card" data-reveal>
                     <span class="devlog-tag" data-i18n="landing.devlog_card2_tag">Recta Final</span>
-                    <h4 data-i18n="landing.devlog_card2_title">Últimos detalles de Bram's Fading Light</h4>
-                    <p data-i18n="landing.devlog_card2_text">Estamos en la etapa de finalización de Bram's Fading Light, puliendo la jugabilidad, corrigiendo errores y afinando cada detalle antes de su lanzamiento.</p>
+                    <h4 data-i18n="landing.devlog_card2_title">Últimos detalles de Camp Chaos</h4>
+                    <p data-i18n="landing.devlog_card2_text">Camp Chaos está en su recta final: estamos puliendo la jugabilidad y corrigiendo los últimos errores. Las pruebas multijugador son el último paso antes de su publicación.</p>
                 </article>
                 <article class="devlog-card" data-reveal>
                     <span class="devlog-tag" data-i18n="landing.devlog_card3_tag">Comunidad</span>
                     <h4 data-i18n="landing.devlog_card3_title">Síguenos en Redes Sociales</h4>
                     <p data-i18n="landing.devlog_card3_text">Estamos impulsando nuestras redes sociales para compartir avances, contenido exclusivo y novedades del estudio. ¡Síguenos y sé parte de la comunidad de Campfire Studios!</p>
-                    <a href="https://discord.gg/zgTZnPjct" class="devlog-link" target="_blank" rel="noopener" data-i18n="landing.devlog_card3_link">Únete a nuestro Discord →</a>
+                    <a href="https://discord.gg/zgTZnPjct" class="devlog-link" target="_blank" rel="noopener noreferrer" data-i18n="landing.devlog_card3_link">Únete a nuestro Discord →</a>
                 </article>
             </div>
         </div>

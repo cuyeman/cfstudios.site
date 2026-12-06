@@ -5,8 +5,8 @@
 .wrangler/
 node_modules/
 
-# Builds del juego: van al bucket R2 privado, no al repo
+# Builds del juego: solo prologo/ se publica (versión pública del Prólogo).
+# El resto no va al repo; una beta privada iría al bucket R2 (ver beta-worker/).
 build/
 dist/
 game-build/
-prologo/

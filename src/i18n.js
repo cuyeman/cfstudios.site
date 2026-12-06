@@ -37,20 +37,6 @@ function resolveKey(translations, key) {
         return undefined;
     }
 }
-const bramImages = {
-    es: "imagenes/en-construccionES.png",
-    en: "imagenes/en-construccionEN.png",
-    pt: "imagenes/en-construccionPT.png",
-    hi: "imagenes/en-construccionHI.png"
-};
-
-function updateBramConstructionImage(lang) {
-    const image = document.getElementById("bramConstructionImage");
-
-    if (!image) return;
-
-    image.src = bramImages[lang] || bramImages.es;
-}
 
 // Imagen principal del inicio (KV), con el texto en cada idioma
 const heroKvImages = {
@@ -139,12 +125,11 @@ function setLanguage(lang) {
     }
 
     loadLanguage(lang);
-    updateBramConstructionImage(lang);
     updateHeroKvImage(lang);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Cargar idioma inicial (textos e imagen "en construcción")
+    // Cargar idioma inicial (textos e imagen de bienvenida)
     setLanguage(currentLang);
 
     const toggle = document.getElementById("langToggle");
