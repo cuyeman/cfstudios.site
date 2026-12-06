@@ -59,7 +59,10 @@ document.addEventListener('DOMContentLoaded', () => {
         embed.append(fullscreenBtn, iframe);
         form.hidden = true;
         playBtn.hidden = true;
-        embed.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Si el reproductor casi llena la pantalla (móvil apaisado), se alinea bajo el encabezado
+        // (scroll-margin-top en CSS); si sobra espacio, se centra.
+        const fitsCentered = embed.offsetHeight < window.innerHeight - 160;
+        embed.scrollIntoView({ behavior: 'smooth', block: fitsCentered ? 'center' : 'start' });
 
         if (typeof gtag === 'function') gtag('event', 'beta_game_loaded');
     }
