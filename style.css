@@ -1241,7 +1241,7 @@
                 rgba(3, 5, 10, 0.08) 65%,
                 rgba(3, 5, 10, 0.22)
             ),
-            url("imagenes/fondo-bosque.png");
+            url("imagenes/fondo.png");
 
         background-repeat: no-repeat;
         background-position: center top;
