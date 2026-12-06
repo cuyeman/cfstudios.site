@@ -195,11 +195,15 @@
             <div class="prologue-embed-wrap">
 
                 <div class="prologue-embed" id="prologueEmbed">
-                    <img
-                    id="bramConstructionImage"
-                    src="imagenes/en-construccionES.png"
-                    alt="Bram: La Luz que se Apaga - En Construcción"
-                    class="bram-construction-image">
+                    <!-- Portada: el juego (prologo/) recién se descarga al hacer clic -->
+                    <button type="button" class="embed-cover" id="prologueCover">
+                        <img
+                            src="prologo/assets/backgrounds/portada.webp"
+                            alt="Bram: La Luz que se Apaga"
+                            loading="lazy">
+                        <span class="play-icon" aria-hidden="true">▶</span>
+                        <span class="embed-cover-label" data-i18n="landing.prologue_cta_play">Jugar el Prólogo</span>
+                    </button>
 
                 </div>
 
@@ -226,7 +230,8 @@
                     acompañarás a Bram en sus últimas horas antes de que la luz se apague.
                 </p>
 
-                <!-- BETA PRIVADA: la clave cambia cada día y solo se publica en Discord -->
+                <!-- El juego es público (REQUIRE_KEY = false en src/beta-gate.js).
+                     El formulario de la clave solo se usa si se vuelve a activar la beta privada. -->
                 <div class="beta-gate" id="betaGate">
                     <button type="button" class="btn btn-primary" id="betaPlayBtn"
                         data-i18n="landing.prologue_cta_play">

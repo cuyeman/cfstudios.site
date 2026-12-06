@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Bram: La Luz que se Apaga</title>
+
+    <!-- Ícono de la pestaña (la libreta de Bram) -->
+    <link rel="icon" type="image/png" href="assets/Elementos_interactivos/libreta%20icono.png">
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            overflow: hidden;
+        }
+
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+
+        canvas {
+            display: block;
+        }
+        /* Fuente del juego (ver src/config/estilo.js) */
+        @font-face {
+            font-family: "VT323";
+            src: url("assets/fonts/VT323-Regular.woff2") format("woff2");
+            font-weight: normal;
+            font-style: normal;
+        }
+        /* Letras del hindi (devanagari) que VT323 no tiene */
+        @font-face {
+            font-family: "Noto Sans Devanagari";
+            src: url("assets/fonts/NotoSansDevanagari.woff2") format("woff2");
+            font-weight: 100 900;
+            font-style: normal;
+        }
+        /* Letra manuscrita de los libros del escritorio */
+        @font-face {
+            font-family: "odstemplik";
+            src: url("assets/fonts/odstemplik.woff2") format("woff2");
+            font-weight: normal;
+            font-style: normal;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Contenedor donde Phaser renderiza el juego -->
+    <div id="game"></div>
+
+    <!-- Phaser 3 (versión fija; "npm run build" la incluye en dist/) -->
+    <script src="./phaser.min.js?v=e92ddef1"></script>
+
+    <!-- Punto de entrada de nuestro juego -->
+    <script
+        type="module"
+        src="./juego.js?v=a7076f10">
+    </script>
+
+</body>
+
+</html>

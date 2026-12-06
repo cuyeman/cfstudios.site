@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // true:  pide la clave del día y lo carga desde el Worker de Cloudflare (beta-worker/),
     //        que debe estar desplegado. OJO: mientras exista la carpeta prologo/ en el repo,
     //        cualquiera puede abrirla por URL directa aunque aquí se pida clave.
-    const REQUIRE_KEY = true;
+    const REQUIRE_KEY = false;
     const GAME_URL = REQUIRE_KEY ? '/beta/game/' : 'prologo/';
 
     // Sin clave, el texto "la clave cambia cada día..." no aplica.
@@ -82,6 +82,9 @@ document.addEventListener('DOMContentLoaded', () => {
         playBtn.hidden = true;
         input.focus();
     });
+
+    // La portada del reproductor hace lo mismo que el botón "Jugar el Prólogo".
+    document.getElementById('prologueCover')?.addEventListener('click', () => playBtn.click());
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
