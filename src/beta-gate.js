@@ -47,6 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
         iframe.src = GAME_URL;
         iframe.title = 'Bram: La Luz que se Apaga';
         iframe.allow = 'fullscreen; autoplay; gamepad';
+        // El juego se maneja con teclado: recibe el foco apenas carga, sin tener que hacer clic dentro.
+        iframe.addEventListener('load', () => iframe.focus());
 
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.type = 'button';

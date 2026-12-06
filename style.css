@@ -1226,28 +1226,6 @@
         background: #05070b;
     }
 
-    /* Bosque fijo detrás del contenido */
-    body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-
-        background-image:
-            linear-gradient(
-                to bottom,
-                rgba(3, 5, 10, 0.18),
-                rgba(3, 5, 10, 0.08) 65%,
-                rgba(3, 5, 10, 0.22)
-            ),
-            url("imagenes/fondo.png");
-
-        background-repeat: no-repeat;
-        background-position: center top;
-        background-size: 100% 100%;
-    }
-
     /* Permite que se vea el fondo detrás del contenido */
     main,
     section {
